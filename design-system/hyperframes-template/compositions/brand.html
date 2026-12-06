@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #brand-layer {
+      position: absolute;
+      inset: 0;
+    }
+    /* Header: top centre, 520 px wide, 40 px from the top edge. Ignores the platform safe zone on purpose. */
+    #brand-header {
+      position: absolute;
+      left: 280px;
+      top: 40px;
+      width: 520px;
+      height: auto;
+    }
+    /* Footer: bottom centre, 800 px wide, 40 px from the bottom edge. Transparent, black text, no container. */
+    #brand-footer {
+      position: absolute;
+      left: 140px;
+      bottom: 40px;
+      width: 800px;
+      height: auto;
+    }
+  </style>
+  <div id="root" data-composition-id="brand" data-width="1080" data-height="1920">
+    <div id="brand-layer" data-layout-ignore>
+      <img id="brand-header" src="assets/brand/header-logo.png" alt="Decor.Bydar Wedding Organizer" />
+      <img id="brand-footer" src="assets/brand/footer-contact.png" alt="WhatsApp 0822 1010 3060, Instagram decor.bydar" />
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Scene slot = 0 → T (5.5 s). Header and footer fade out together over the last 0.4 s.
+    tl.fromTo("#brand-layer", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "none" }, 5.1);
+    window.__timelines["brand"] = tl;
+  </script>
+</template>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --ground: #000; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; }
+      .footage, #closing { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .footage { z-index: 1; }
+      #closing { z-index: 2; }
+      #brand { z-index: 3; }
+    </style>
+  </head>
+  <body>
+    <!--
+      WCC-ECC wedding reel (Decor.Bydar format). Rules: design-system/DESIGN-SYSTEM.md. Steps: workflow/README.md.
+      Timing (seconds), all written by workflow/build_shots.py --apply:
+        D      = final duration the person asked for (includes the 7.7 s logo closing)
+        T      = D - 7.7  closing start. Last footage shot ends T + 0.5.
+        brand  = 0 → T  (header + footer, fade out T-0.4 → T, in compositions/brand.html)
+        closing= T → T + 7.7 (dissolves in over 0.5 s)
+      Everything between the SHOTS and MUSIC markers is generated: edit the shot plan, not this block.
+    -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="13.2" data-width="1080" data-height="1920">
+      <!-- SHOTS:BEGIN -->
+      <video id="c01" class="clip footage" src="assets/footage/clip-01.mp4" muted playsinline
+        data-start="0" data-duration="6" data-media-start="0" data-track-index="0"></video>
+      <!-- SHOTS:END -->
+
+      <!-- Closing logo with its own sting, untrimmed 7.7 s -->
+      <video id="closing" class="clip" src="assets/brand/logo-closing.mp4" playsinline
+        data-start="5.5" data-duration="7.7" data-track-index="1" data-has-audio="true" data-volume="1"></video>
+
+      <!-- Brand overlays (header top-centre, footer bottom-centre), gone before the closing -->
+      <div id="brand" data-composition-id="brand" data-composition-src="compositions/brand.html"
+        data-start="0" data-duration="5.5" data-track-index="2" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+
+      <!-- MUSIC:BEGIN -->
+      <!-- MUSIC:END -->
+    </div>
+    <script>
+      const T = 5.5;
+      const tl = gsap.timeline({ paused: true });
+      // DISSOLVES:BEGIN
+      // DISSOLVES:END
+      // 0.5 s dissolve into the closing logo
+      tl.fromTo("#closing", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, T);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
