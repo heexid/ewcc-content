@@ -1,0 +1,28 @@
+{
+  "_note": "The finished 60 s decor reel. Its footage was in references/ because raw/ was empty; a new reel takes footage from raw/ (DESIGN-SYSTEM.md §1-2). Copy to workflow/shot-plan.json and edit.",
+  "project": "reel",
+  "type": "decor",
+  "duration": 60,
+  "music": "audio/menua-bersama.MP4",
+  "beats": "workflow/out/beats.json",
+  "shot_len": [
+    3,
+    6
+  ],
+  "shots": [
+    {"src": "references/IMG_6717.MOV", "in": 1.8, "speed": 0.6, "beats": 8, "meaning": "The arrival: walking in under the chandeliers, waving to guests"},
+    {"src": "references/IMG_6717.MOV", "speed": 0.6, "beats": 6, "join": "continue", "meaning": "Gratitude: his hand on his heart"},
+    {"src": "references/IMG_6718.MOV", "in": 0.5, "speed": 0.6, "beats": 6, "meaning": "Together: the walk toward the stage"},
+    {"src": "references/IMG_6719.MOV", "in": 0.0, "speed": 0.31, "allow_slower": true, "beats": 5, "meaning": "Devotion: he guides her up the step, the train trailing"},
+    {"src": "references/IMG_6721.MOV", "in": 0.3, "speed": 0.6, "beats": 6, "meaning": "Taking their place on stage"},
+    {"src": "references/IMG_6723.MOV", "in": 0.3, "speed": 0.6, "beats": 5, "meaning": "The setting: the pelaminan"},
+    {"src": "references/IMG_6727.MOV", "in": 1.0, "speed": 0.6, "beats": 6, "meaning": "Words of thanks to the guests"},
+    {"src": "references/IMG_6732.MOV", "in": 1.0, "speed": 0.6, "beats": 8, "meaning": "The parents' blessing"},
+    {"src": "references/IMG_6739.MOV", "in": 2.0, "speed": 0.6, "beats": 5, "meaning": "Two families, one photo"},
+    {"src": "references/IMG_6756.MOV", "in": 0.2, "speed": 0.6, "beats": 6, "meaning": "King and queen for a day"},
+    {"src": "references/IMG_6768.MOV", "in": 3.4, "speed": 0.5, "beats": 8, "meaning": "The flower toss: roses thrown out to the guests"},
+    {"src": "references/IMG_6768.MOV", "in": 7.0, "speed": 0.6, "beats": 6, "meaning": "Shared joy: guests catch the roses, laughing"},
+    {"src": "references/IMG_6777.MOV", "in": 2.0, "speed": 0.6, "beats": 5, "meaning": "The next generation: the couple with the children"},
+    {"src": "references/IMG_6780.MOV", "in": 0.0, "speed": 0.65, "meaning": "Forever: final portrait, holding hands"}
+  ]
+}
